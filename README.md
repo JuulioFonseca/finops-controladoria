@@ -4,7 +4,7 @@
 
 > **Aviso de confidencialidade:** Este repositório é um **estudo de caso de arquitetura e engenharia**. Todo o código proprietário, credenciais, nomes de entidades, endereços de carteiras, saldos reais e regras internas de negócio foram omitidos. Os trechos em `snippets/` representam apenas padrões genéricos de engenharia extraídos e sanitizados, e todos os dados exibidos na página demonstrativa são **100% fictícios**.
 
-**[Página demonstrativa interativa](docs/index.html)** — simuladores de Tesouraria Cripto + PTAX, Processamento OFX em lote, Watcher de Fila e Arquitetura clicável, com dados fictícios.
+**[Página demonstrativa interativa](https://juuliofonseca.github.io/finops-controladoria/)** — simuladores de Tesouraria Cripto + PTAX, Processamento OFX em lote, Watcher de Fila e Arquitetura clicável, com dados fictícios.
 
 ---
 
