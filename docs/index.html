@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Júlio — Automação em Controladoria, Tesouraria &amp; MIS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050608;
+  --surface:#0c0f14;
+  --surface2:#131822;
+  --surface3:#1a2130;
+  --ink:#f5f7fa;
+  --muted:#9aa4b2;
+  --line:#232b38;
+  --line-strong:#344054;
+  --accent:#10b981;
+  --accent-bright:#34d399;
+  --accent-soft:rgba(16,185,129,.14);
+  --accent-ink:#03150e;
+  --amber:#f59e0b;
+  --amber-soft:rgba(245,158,11,.14);
+  --red:#f87171;
+  --red-soft:rgba(248,113,113,.14);
+  --blue:#60a5fa;
+  --blue-soft:rgba(96,165,250,.14);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 18px 48px -28px rgba(0,0,0,.95);
+  --radius:18px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 420px at 18% -8%, rgba(16,185,129,.11), transparent 60%),
+    radial-gradient(700px 380px at 88% 4%, rgba(96,165,250,.07), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,sans-serif;
+  line-height:1.58;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), 32px);
+}
+
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+a{color:var(--accent-bright);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#fff}
+button,input,select{font:inherit;color:inherit}
+button{min-height:40px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent-bright);
+  outline-offset:2px;
+}
+
+/* aviso */
+.aviso{
+  background:rgba(245,158,11,.08);
+  border-bottom:1px solid rgba(245,158,11,.25);
+}
+.aviso .wrap{
+  display:flex;gap:12px;align-items:flex-start;
+  padding-top:12px;padding-bottom:12px;
+}
+.aviso .tag{
+  flex:none;
+  background:var(--amber);
+  color:#110b02;
+  font-weight:800;font-size:.7rem;letter-spacing:.08em;
+  padding:4px 10px;border-radius:999px;margin-top:2px;
+}
+.aviso p{margin:0;font-size:.88rem;color:#e5e7eb}
+.aviso strong{color:#fff}
+
+/* hero */
+header.intro{padding:56px 0 12px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.86rem;font-weight:600;color:var(--accent-bright);
+  background:var(--accent-soft);border:1px solid rgba(52,211,153,.24);
+  padding:6px 13px;border-radius:999px;margin:0 0 18px;
+}
+.eyebrow::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-bright);
+  box-shadow:0 0 10px var(--accent-bright);
+}
+h1{
+  font-size:clamp(2.2rem,5.4vw,3.7rem);
+  line-height:1.05;margin:0 0 18px;font-weight:800;
+  letter-spacing:-.025em;max-width:17ch;color:#fff;
+}
+.lede{
+  font-size:1.08rem;color:var(--muted);max-width:66ch;margin:0 0 28px;
+}
+.lede strong{color:#fff}
+
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px;
+}
+.stat-pill{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;
+}
+.stat-pill b{display:block;font-size:1.25rem;color:#fff;line-height:1.15}
+.stat-pill span{display:block;font-size:.8rem;color:var(--muted);margin-top:4px}
+
+nav.anchors{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:36px}
+nav.anchors a{
+  display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface);
+  color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem;
+  transition:border-color .18s ease,background .18s ease,color .18s ease;
+}
+nav.anchors a:hover{
+  border-color:var(--accent);background:var(--accent-soft);color:#fff;
+}
+
+/* cards de case */
+section.case{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:34px;
+  margin:0 0 28px;
+}
+.case-head{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;
+  border-bottom:1px solid var(--line-strong);
+  padding-bottom:18px;margin-bottom:24px;
+}
+.case-num{
+  font-family:"IBM Plex Mono",monospace;
+  color:var(--accent-bright);font-weight:600;font-size:.82rem;letter-spacing:.08em;
+}
+h2{
+  font-size:clamp(1.45rem,3.2vw,2rem);
+  margin:5px 0 0;line-height:1.15;letter-spacing:-.015em;color:#fff;
+}
+.case-head .metric{text-align:right}
+.case-head .metric b{display:block;font-size:1.45rem;line-height:1.1;color:#fff}
+.case-head .metric span{font-size:.83rem;color:var(--muted)}
+h3{font-size:1.02rem;margin:0 0 8px;color:#fff}
+p{margin:0 0 14px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:8px}
+.grid2 p,.grid2 li{color:var(--muted)}
+.grid2 strong{color:#fff}
+ul.tight{margin:0;padding-left:1.15em}
+ul.tight li{margin-bottom:7px}
+ul.tight li::marker{color:var(--accent-bright)}
+
+/* arquitetura clicável */
+.arch{margin:26px 0 8px}
+.arch-head{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;
+  margin-bottom:12px;
+}
+.arch-head span{font-size:.82rem;color:var(--muted)}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.node-btn{
+  flex:1 1 160px;text-align:left;
+  background:var(--surface2);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;
+  transition:border-color .18s ease,background .18s ease,transform .15s ease;
+}
+.node-btn:hover{border-color:var(--line-strong);background:var(--surface3)}
+.node-btn[aria-pressed="true"]{
+  border-color:var(--accent);
+  background:rgba(16,185,129,.10);
+  box-shadow:0 0 0 1px rgba(16,185,129,.35) inset;
+}
+.node-btn b{display:block;font-size:.93rem;color:#fff;margin-bottom:4px}
+.node-btn span{font-size:.82rem;color:var(--muted);display:block;line-height:1.42}
+.arrow{
+  align-self:center;flex:none;padding:0 8px;
+  color:var(--accent-bright);font-weight:700;font-size:1.1rem;
+}
+
+.arch-detail{
+  margin-top:14px;
+  background:var(--surface2);
+  border:1px solid var(--line-strong);
+  border-radius:12px;
+  padding:16px 18px;
+}
+.arch-detail-top{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+  margin-bottom:8px;
+}
+.arch-detail-top b{color:#fff;font-size:.95rem}
+.arch-tag{
+  font-family:"IBM Plex Mono",monospace;font-size:.74rem;
+  color:var(--accent-bright);background:var(--accent-soft);
+  padding:3px 9px;border-radius:999px;
+}
+.arch-detail p{margin:0;color:var(--muted);font-size:.9rem}
+.arch-detail pre{
+  margin:12px 0 0;padding:12px 14px;border-radius:10px;
+  background:#05070a;border:1px solid var(--line);
+  overflow-x:auto;font-size:.79rem;line-height:1.5;color:#dbe4f0;
+}
+
+/* painéis interativos */
+.panel,.sim{
+  margin-top:26px;
+  border:1px dashed rgba(245,158,11,.55);
+  border-radius:14px;
+  padding:22px;
+  background:rgba(19,24,34,.55);
+}
+.panel-head,.sim-head{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;
+  margin-bottom:18px;
+}
+.panel-head h3,.sim-head h3{margin:0;color:#fff}
+.panel-head .sub,.sim-head .sub{
+  font-size:.85rem;color:var(--muted);margin:3px 0 0;max-width:60ch;
+}
+.demo-badge{
+  flex:none;
+  background:var(--amber);color:#110b02;
+  font-weight:800;font-size:.7rem;letter-spacing:.08em;
+  padding:5px 10px;border-radius:999px;
+}
+
+/* controles interativos */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:18px;
+}
+.toolbar-group{display:flex;flex-direction:column;gap:6px}
+.toolbar-group label{font-size:.8rem;color:var(--muted);font-weight:600}
+.ptax-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ptax-ctrl input[type=number],.num-field input,.select-dark{
+  min-height:40px;padding:7px 11px;
+  border:1px solid var(--line-strong);border-radius:9px;
+  background:#07090d;color:#fff;
+  font-family:"IBM Plex Mono",monospace;font-size:.95rem;
+}
+.ptax-ctrl input[type=number]{width:108px}
+.ptax-ctrl input[type=range]{width:150px;accent-color:var(--accent)}
+
+.chip-group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:6px 13px;min-height:36px;
+  border:1px solid var(--line-strong);border-radius:999px;
+  background:var(--surface2);color:var(--muted);
+  font-weight:600;font-size:.82rem;
+  transition:border-color .15s ease,color .15s ease,background .15s ease;
+}
+.chip:hover{border-color:#64748b;color:#fff}
+.chip[aria-pressed="true"]{
+  border-color:var(--accent);background:var(--accent-soft);color:#fff;
+}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.kpi{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px;
+}
+.kpi span{display:block;font-size:.79rem;color:var(--muted);margin-bottom:4px}
+.kpi b{font-size:1.25rem;line-height:1.15;color:#fff}
+.kpi small{display:block;font-size:.77rem;color:var(--muted);margin-top:4px}
+
+/* tabela responsiva */
+.rows{border-top:1px solid var(--line)}
+.row{
+  display:grid;grid-template-columns:1.5fr .7fr .95fr 1fr .75fr auto;
+  gap:12px;align-items:center;
+  padding:12px 6px;border-bottom:1px solid var(--line);
+}
+.row.head{
+  font-size:.73rem;font-weight:700;letter-spacing:.06em;
+  color:var(--muted);text-transform:uppercase;padding:8px 6px;
+}
+.row.clickable{cursor:pointer;border-radius:8px;transition:background .15s ease}
+.row.clickable:hover{background:rgba(248,113,113,.07)}
+.row .name{font-weight:600;color:#fff}
+.row .name small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.row .net{
+  font-family:"IBM Plex Mono",monospace;font-size:.76rem;
+  color:#cbd5e1;background:var(--surface3);
+  padding:3px 8px;border-radius:6px;justify-self:start;
+}
+.row .val{text-align:right;font-weight:600;color:#fff}
+.row .usd{text-align:right;color:var(--muted);font-size:.86rem}
+.row .share{text-align:right;color:var(--muted);font-size:.86rem}
+.pill{
+  font-size:.74rem;font-weight:700;padding:4px 10px;border-radius:999px;
+  white-space:nowrap;border:1px solid transparent;
+}
+.pill.ok{background:var(--accent-soft);color:var(--accent-bright);border-color:rgba(52,211,153,.28)}
+.pill.warn{background:var(--red-soft);color:var(--red);border-color:rgba(248,113,113,.32)}
+
+/* composição */
+.alloc{margin-top:18px}
+.alloc h4{margin:0 0 10px;font-size:.9rem;color:#fff}
+.alloc-row{
+  display:grid;grid-template-columns:130px 1fr 140px;
+  gap:12px;align-items:center;margin-bottom:9px;font-size:.85rem;
+}
+.alloc-row .amt{text-align:right;color:var(--muted)}
+.track{height:11px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}
+.fill.alt{background:var(--amber)}
+.fill.blue{background:var(--blue)}
+
+/* alerta / drawer */
+.alert-box{
+  margin-top:16px;
+  background:var(--red-soft);
+  border:1px solid rgba(248,113,113,.35);
+  border-radius:12px;padding:14px 16px;font-size:.89rem;
+}
+.alert-box-head{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+}
+.alert-box b{color:var(--red)}
+.btn-ghost{
+  padding:6px 12px;min-height:34px;border-radius:8px;
+  border:1px solid rgba(248,113,113,.45);
+  background:rgba(5,6,8,.55);color:#fff;font-size:.8rem;font-weight:600;
+}
+.btn-ghost:hover{background:rgba(248,113,113,.2)}
+.drawer{
+  margin-top:12px;padding-top:12px;border-top:1px dashed rgba(248,113,113,.35);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.drawer[hidden]{display:none}
+.drawer-item{
+  background:rgba(5,6,8,.65);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+}
+.drawer-item span{display:block;font-size:.74rem;color:var(--muted)}
+.drawer-item strong{display:block;margin-top:2px;font-size:.95rem;color:#fff}
+
+/* simulação OFX */
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin:16px 0 8px}
+.controls .field{flex:1 1 260px}
+.controls label{display:block;font-weight:600;font-size:.88rem;margin-bottom:8px;color:#fff}
+input[type=range]{width:100%;height:38px;accent-color:var(--accent);margin:0}
+.num-field{flex:none}
+.num-field input{width:124px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.sim-results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sim-card{
+  border-radius:12px;padding:15px 16px;
+  background:var(--surface);border:1px solid var(--line);
+}
+.sim-card span{display:block;font-size:.8rem;color:var(--muted);margin-bottom:3px}
+.sim-card b{font-size:1.45rem;line-height:1.15;display:block;color:#fff}
+.sim-card small{color:var(--muted);font-size:.8rem}
+.bars{margin-top:18px}
+.bar-row{
+  display:grid;grid-template-columns:108px 1fr;gap:12px;
+  align-items:center;margin-bottom:10px;font-size:.86rem;font-weight:600;
+}
+.bar-track{height:15px;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.bar-fill.manual{background:var(--red)}
+.bar-fill.auto{background:var(--accent);min-width:6px}
+.saving{margin:16px 0 0;font-size:.98rem;color:#e5e7eb}
+.saving b{color:var(--accent-bright)}
+.sim .fine{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+
+/* case 3: simulador watcher + BCB */
+.dual-labs{display:grid;grid-template-columns:1.25fr .95fr;gap:16px;margin-top:24px}
+.lab-card{
+  background:rgba(19,24,34,.62);
+  border:1px solid var(--line-strong);
+  border-radius:14px;padding:20px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.lab-card h3{margin:0}
+.lab-card .sub{font-size:.84rem;color:var(--muted);margin:0}
+.sim-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn-sim{
+  padding:8px 13px;border-radius:10px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);color:#fff;font-size:.82rem;font-weight:600;
+  transition:border-color .15s ease,background .15s ease;
+}
+.btn-sim:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btn-sim.warn:hover{border-color:var(--amber);background:var(--amber-soft)}
+.btn-sim.err:hover{border-color:var(--red);background:var(--red-soft)}
+.terminal{
+  background:#040608;border:1px solid var(--line);border-radius:11px;
+  padding:14px;min-height:190px;max-height:240px;overflow-y:auto;
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;line-height:1.55;
+  color:#d1d5db;
+}
+.log-line{margin-bottom:5px;white-space:pre-wrap;word-break:break-word}
+.log-ok{color:var(--accent-bright)}
+.log-warn{color:var(--amber)}
+.log-err{color:var(--red)}
+.log-dim{color:#6b7280}
+
+.bcb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bcb-field label{display:block;font-size:.77rem;color:var(--muted);margin-bottom:5px;font-weight:600}
+.bcb-field input,.bcb-field select{width:100%}
+.bcb-out{
+  background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:14px;
+}
+.bcb-out .formula{font-size:.79rem;color:var(--accent-bright);margin-bottom:6px}
+.bcb-out b{font-size:1.35rem;color:#fff;display:block}
+.bcb-out small{font-size:.78rem;color:var(--muted)}
+
+/* code showcase */
+section.plain{padding:16px 0 8px;margin-bottom:30px}
+section.plain>h2{margin-bottom:6px}
+section.plain>.sub{color:var(--muted);max-width:68ch;margin-bottom:20px}
+
+.code-shell{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.code-tabs{
+  display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px;
+  background:var(--surface2);border-bottom:1px solid var(--line);
+}
+.code-tab{
+  padding:7px 13px;min-height:36px;border-radius:9px;
+  border:1px solid transparent;background:transparent;
+  color:var(--muted);font-size:.84rem;font-weight:600;
+}
+.code-tab:hover{color:#fff;background:rgba(255,255,255,.04)}
+.code-tab[aria-selected="true"]{
+  color:#fff;background:#07090d;border-color:var(--accent);
+}
+.code-body{padding:20px}
+.code-meta{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;
+}
+.meta-card{
+  background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:13px 15px;
+}
+.meta-card span{
+  display:block;font-family:"IBM Plex Mono",monospace;
+  font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--accent-bright);margin-bottom:5px;
+}
+.meta-card p{margin:0;font-size:.88rem;color:var(--muted)}
+.code-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#07090d;border:1px solid var(--line);border-bottom:none;
+  border-radius:11px 11px 0 0;padding:8px 14px;
+  font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);
+}
+.btn-copy{
+  padding:4px 11px;min-height:30px;border-radius:7px;
+  border:1px solid var(--line-strong);background:var(--surface2);
+  color:#fff;font-size:.76rem;font-weight:600;
+}
+.btn-copy:hover{border-color:var(--accent);color:var(--accent-bright)}
+.code-pre{
+  margin:0;padding:16px;
+  background:#040608;border:1px solid var(--line);
+  border-radius:0 0 11px 11px;
+  overflow-x:auto;font-size:.81rem;line-height:1.58;color:#e2e8f0;
+}
+
+/* resultado */
+.result{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.result p{color:var(--muted);max-width:74ch;margin-bottom:0}
+.result strong{color:#fff}
+
+/* stack e princípios */
+.stack{border-top:1px solid var(--line-strong)}
+.stack-row{
+  display:grid;grid-template-columns:230px 145px 1fr;gap:16px;
+  padding:15px 4px;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.stack-row b{font-size:.98rem;color:#fff}
+.stack-row .level{
+  font-family:"IBM Plex Mono",monospace;font-size:.82rem;
+  color:var(--accent-bright);font-weight:600;
+}
+.stack-row p{margin:0;color:var(--muted);font-size:.92rem}
+
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.principle{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:20px;box-shadow:var(--shadow);
+}
+.principle b{display:block;margin-bottom:7px;color:#fff;font-size:1rem}
+.principle p{margin:0;color:var(--muted);font-size:.91rem}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:28px 0 44px;color:var(--muted);font-size:.88rem;
+}
+footer p{max-width:76ch;margin:0}
+footer strong{color:#fff}
+
+@media (max-width:860px){
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .dual-labs,.code-meta{grid-template-columns:1fr}
+  .flow{flex-direction:column}
+  .node-btn{flex:none}
+  .arrow{transform:rotate(90deg);padding:6px 0;align-self:flex-start;margin-left:20px}
+}
+@media (max-width:680px){
+  section.case{padding:22px 16px}
+  .grid2,.kpis,.sim-results,.drawer,.principles{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr auto}
+  .row.head,.row .usd,.row .share,.row .net{display:none}
+  .row .pill{grid-column:1;justify-self:start}
+  .alloc-row{grid-template-columns:100px 1fr}
+  .alloc-row .amt{display:none}
+  .case-head .metric{text-align:left}
+  .stack-row{grid-template-columns:1fr;gap:3px}
+  .bcb-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso" role="note">
+  <div class="wrap">
+    <span class="tag">DEMONSTRAÇÃO</span>
+    <p><strong>Todos os dados desta página são 100% fictícios.</strong> Saldos, carteiras, empresas, cotações e logs abaixo foram simulados apenas para demonstrar arquitetura e funcionamento. Nenhum dado sigiloso, chave, endereço real ou código proprietário é exposto aqui.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <p class="eyebrow">Júlio · Controladoria, MIS &amp; Automação Financeira</p>
+    <h1>Eu gosto de resolver gargalo.</h1>
+    <p class="lede">Trabalho com controladoria e relatórios gerenciais, e construo automações em <strong>Python + APIs REST</strong> para tirar o trabalho repetitivo do caminho do fechamento — com segurança, conciliação embutida e controle de exceções.</p>
+
+    <div class="hero-stats" aria-label="Resumo da arquitetura">
+      <div class="stat-pill"><b class="mono">9 módulos</b><span>unificados em um único painel web</span></div>
+      <div class="stat-pill"><b class="mono">6 entidades</b><span>rotinas multiempresa orquestradas</span></div>
+      <div class="stat-pill"><b class="mono">3 redes + BCB</b><span>TRON, BTC, ETH, PTAX e séries SGS</span></div>
+      <div class="stat-pill"><b class="mono">~100/min</b><span>processamento em lote vs ~3 min/item</span></div>
+    </div>
+
+    <nav class="anchors" aria-label="Navegação da página">
+      <a href="#tesouraria">Case 1 · Tesouraria Cripto</a>
+      <a href="#ofx">Case 2 · OFX em Lote</a>
+      <a href="#hub">Case 3 · Hub, Fila &amp; BCB</a>
+      <a href="#engenharia">Decisões &amp; Código</a>
+      <a href="#stack">Stack</a>
+    </nav>
+  </header>
+
+  <!-- ==================== CASE 01 ==================== -->
+  <section class="case" id="tesouraria">
+    <div class="case-head">
+      <div>
+        <span class="case-num">CASE 01</span>
+        <h2>Consolidação de tesouraria cripto</h2>
+      </div>
+      <div class="metric">
+        <b class="mono">Multi-rede</b>
+        <span>TRON · BTC · ETH numa visão só</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>O gargalo</h3>
+        <p>Os saldos ficavam espalhados em <strong>dezenas de carteiras</strong> em redes diferentes. Para saber a posição do dia, era preciso consultar carteira por carteira, anotar os valores, converter para reais pela PTAX e só então montar o consolidado — um processo <strong>manual, lento e vulnerável a divergências tardias</strong> perto do fechamento.</p>
+      </div>
+      <div>
+        <h3>O que foi construído</h3>
+        <ul class="tight">
+          <li>Validação automática de endereços por rede (<strong>TRON Base58, BTC Legacy/Bech32, ETH Hex</strong>);</li>
+          <li>Coleta paralela de saldos com cache <strong>TTL de 15 min</strong> (reduz chamadas repetidas às APIs);</li>
+          <li>Conversão para reais via <strong>PTAX oficial do Banco Central</strong>;</li>
+          <li>Cruzamento com o saldo registrado no <strong>ERP</strong> e geração de <strong>alertas de divergência</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arch">
+      <div class="arch-head">
+        <h3>Arquitetura interativa</h3>
+        <span>Clique em cada etapa para ver o detalhe técnico</span>
+      </div>
+      <div class="flow" role="group" aria-label="Etapas da arquitetura de tesouraria">
+        <button type="button" class="node-btn" data-arch="c1-fontes" aria-pressed="true">
+          <b>1. Fontes &amp; Validação</b>
+          <span>APIs TRON/BTC/ETH · BCB PTAX · ERP</span>
+        </button>
+        <div class="arrow" aria-hidden="true">→</div>
+        <button type="button" class="node-btn" data-arch="c1-consolidacao" aria-pressed="false">
+          <b>2. Consolidação</b>
+          <span>Normaliza ativos, aplica PTAX e soma posição</span>
+        </button>
+        <div class="arrow" aria-hidden="true">→</div>
+        <button type="button" class="node-btn" data-arch="c1-alertas" aria-pressed="false">
+          <b>3. Conciliação</b>
+          <span>Compara on-chain × ERP e isola exceções</span>
+        </button>
+        <div class="arrow" aria-hidden="true">→</div>
+        <button type="button" class="node-btn" data-arch="c1-fechamento" aria-pressed="false">
+          <b>4. Fechamento</b>
+          <span>Snapshot cacheado e exportação atômica</span>
+        </button>
+      </div>
+      <div class="arch-detail" id="c1-arch-detail" aria-live="polite"></div>
+    </div>
+
+    <!-- PAINEL CRIPTO INTERATIVO -->
+    <div class="panel" aria-label="Simulador interativo de tesouraria cripto">
+      <div class="panel-head">
+        <div>
+          <h3>Painel de tesouraria — simulação interativa</h3>
+          <p class="sub">Altere a cotação <strong>PTAX</strong> ou filtre por rede para ver o recálculo instantâneo da posição consolidada e das divergências.</p>
+        </div>
+        <span class="demo-badge">DADOS FICTÍCIOS</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label for="ptax-input">Cotação PTAX fictícia (US$ 1 em R$)</label>
+          <div class="ptax-ctrl">
+            <input type="range" id="ptax-range" min="4.5" max="6.5" step="0.01" value="5.42" aria-label="Ajustar PTAX">
+            <input type="number" id="ptax-input" min="1" max="20" step="0.01" value="5.42" inputmode="decimal">
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <label>Filtrar por rede</label>
+          <div class="chip-group" role="group" aria-label="Filtro por rede blockchain" id="net-filters">
+            <button type="button" class="chip" data-net="ALL" aria-pressed="true">Todas (5)</button>
+            <button type="button" class="chip" data-net="TRON" aria-pressed="false">TRON</button>
+            <button type="button" class="chip" data-net="BTC" aria-pressed="false">BTC</button>
+            <button type="button" class="chip" data-net="ETH" aria-pressed="false">ETH</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpis" aria-live="polite">
+        <div class="kpi">
+          <span>Posição consolidada (filtro atual)</span>
+          <b class="mono" id="kpi-total">R$ 0,00</b>
+          <small id="kpi-total-sub">5 carteiras de exemplo</small>
+        </div>
+        <div class="kpi">
+          <span>Conciliação com o ERP</span>
+          <b class="mono" id="kpi-conc">4 de 5</b>
+          <small>carteiras sem divergência</small>
+        </div>
+        <div class="kpi">
+          <span>Exceções na fila</span>
+          <b class="mono" id="kpi-exc">1</b>
+          <small id="kpi-exc-sub">diferença sinalizada</small>
+        </div>
+      </div>
+
+      <div class="rows" id="wallet-rows"></div>
+
+      <div class="alloc">
+        <h4>Composição por ativo (recalculada pela PTAX)</h4>
+        <div id="alloc-bars"></div>
+      </div>
+
+      <div class="alert-box">
+        <div class="alert-box-head">
+          <div>
+            <b>Alerta de exemplo:</b> a carteira <strong>Pagamentos (TRON)</strong> apresentou divergência de <span class="mono" id="alert-diff">R$ 0,00</span> frente ao ERP e foi separada para revisão — sem travar a conferência das demais.
+          </div>
+          <button type="button" class="btn-ghost" id="toggle-drawer" aria-expanded="false">Inspecionar divergência</button>
+        </div>
+        <div class="drawer" id="diff-drawer" hidden>
+          <div class="drawer-item">
+            <span>Saldo On-chain (simulado)</span>
+            <strong class="mono" id="dr-chain">R$ 0,00</strong>
+          </div>
+          <div class="drawer-item">
+            <span>Saldo Registrado no ERP</span>
+            <strong class="mono" id="dr-erp">R$ 0,00</strong>
+          </div>
+          <div class="drawer-item">
+            <span>Diferença / Causa provável</span>
+            <strong class="mono" id="dr-delta">R$ 0,00</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <h3>Resultado</h3>
+      <p>A posição diária deixou de depender de conferência manual carteira a carteira: <strong>uma visão consolidada, convertida pela PTAX oficial e comparada com o ERP</strong>, onde o analista atua direto nas exceções antes do fechamento.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CASE 02 ==================== -->
+  <section class="case" id="ofx">
+    <div class="case-head">
+      <div>
+        <span class="case-num">CASE 02</span>
+        <h2>Processamento de OFX e lotes financeiros</h2>
+      </div>
+      <div class="metric">
+        <b class="mono">~100/min</b>
+        <span>contra ~3 min por item no manual</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>O gargalo</h3>
+        <p>Extratos OFX e planilhas de lançamentos eram tratados <strong>item a item</strong>: abrir, conferir, checar duplicidade e registrar manualmente a cerca de <strong>3 minutos por lançamento</strong>. Em meses de pico, centenas de itens viravam dias inteiros de digitação repetitiva.</p>
+      </div>
+      <div>
+        <h3>O que foi construído</h3>
+        <ul class="tight">
+          <li>Leitura e envio de lotes <strong>em massa</strong> com controle de taxa (throttle) por credencial da API;</li>
+          <li>Validação de schema, <strong>checagem de duplicidade</strong> e whitelist de campos permitidos em alterações;</li>
+          <li>Bloqueio automático de títulos já liquidados ou cancelados;</li>
+          <li>Classificação por regras, direcionando qualquer ambiguidade para a <strong>fila de exceções</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sim" aria-label="Simulação interativa manual versus automatizado">
+      <div class="sim-head">
+        <div>
+          <h3>Simulação: manual × automatizado</h3>
+          <p class="sub">Ajuste o volume de lançamentos do fechamento para comparar o esforço estimado (~3 min/item manual × ~100 itens/min automatizado).</p>
+        </div>
+        <span class="demo-badge">SIMULAÇÃO</span>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label for="itens-range">Quantidade de itens no lote: <span class="mono" id="itens-label">300</span></label>
+          <input type="range" id="itens-range" min="10" max="2000" step="10" value="300">
+        </div>
+        <div class="num-field">
+          <label for="itens-num">Itens</label>
+          <input type="number" id="itens-num" min="1" max="100000" step="1" value="300" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="presets" role="group" aria-label="Quantidades rápidas">
+        <button type="button" class="chip" data-itens="50" aria-pressed="false">50 itens</button>
+        <button type="button" class="chip" data-itens="100" aria-pressed="false">100 itens</button>
+        <button type="button" class="chip" data-itens="300" aria-pressed="true">300 itens</button>
+        <button type="button" class="chip" data-itens="1000" aria-pressed="false">1.000 itens</button>
+      </div>
+
+      <div class="sim-results" aria-live="polite">
+        <div class="sim-card">
+          <span>Manual · ~3 min/item</span>
+          <b class="mono" id="tempo-manual">15 h</b>
+          <small id="detalhe-manual">900 minutos item a item</small>
+        </div>
+        <div class="sim-card">
+          <span>Automatizado · ~100 itens/min</span>
+          <b class="mono" id="tempo-auto">3 min</b>
+          <small id="detalhe-auto">processamento do lote inteiro</small>
+        </div>
+        <div class="sim-card">
+          <span>Capacidade liberada</span>
+          <b class="mono" id="dias-economizados">1,9 dias</b>
+          <small>base: jornada de 8 h/dia útil</small>
+        </div>
+      </div>
+
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span>Manual</span><div class="bar-track"><div class="bar-fill manual" id="barra-manual" style="width:100%"></div></div></div>
+        <div class="bar-row"><span>Automatizado</span><div class="bar-track"><div class="bar-fill auto" id="barra-auto" style="width:1%"></div></div></div>
+      </div>
+
+      <p class="saving" id="economia"></p>
+      <p class="fine">Estimativa linear baseada nas taxas do case. O tempo humano deixa de ir para digitação e passa a ser investido exclusivamente na análise das exceções separadas pela automação.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CASE 03 ==================== -->
+  <section class="case" id="hub">
+    <div class="case-head">
+      <div>
+        <span class="case-num">CASE 03</span>
+        <h2>Hub Multiempresa, Fila Automática &amp; Banco Central</h2>
+      </div>
+      <div class="metric">
+        <b class="mono">Flask + Waitress</b>
+        <span>9 módulos · agendamento · ETL gerencial</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <h3>Do script isolado ao Hub de Operações</h3>
+        <p>Em vez de dezenas de scripts avulsos difíceis de manter, todas as rotinas foram unificadas em uma <strong>aplicação web local/intranet</strong> atendendo 6 entidades: extração paralela de relatórios, orquestrador agendado, alteração cadastral via de-para Excel, indicadores macroeconômicos do Banco Central e padronização gerencial/DFC.</p>
+      </div>
+      <div>
+        <h3>Controles que sustentam o dia a dia</h3>
+        <ul class="tight">
+          <li><strong>Watcher de fila (sync em nuvem):</strong> checa estabilidade do arquivo, reserva atomicamente (<code>.processing</code>) e move erros para quarentena (<code>.json.error</code>);</li>
+          <li><strong>Motor BCB oficial:</strong> PTAX para 11 moedas (regra Tipo A/B), séries SGS (Selic, CDI, IPCA, IGP-M) e Focus;</li>
+          <li><strong>Gerencial / DFC:</strong> leitura estritamente <em>read-only</em>, padronização com <em>fuzzy matching</em> e cálculos exatos em <code>Decimal</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dual-labs">
+      <!-- LAB 3A: WATCHER SIMULATOR -->
+      <div class="lab-card">
+        <div>
+          <h3>Simulador · Watcher de Fila (Sync Drive)</h3>
+          <p class="sub">Veja como o monitor de pasta evita ler arquivos pela metade durante a sincronização e isola lotes com erro sem travar a fila.</p>
+        </div>
+        <div class="sim-actions" role="group" aria-label="Cenários do Watcher">
+          <button type="button" class="btn-sim" data-scenario="valid">▶ Lote válido</button>
+          <button type="button" class="btn-sim warn" data-scenario="sync">⏳ Em sync no Drive</button>
+          <button type="button" class="btn-sim err" data-scenario="corrupt">⚠ JSON corrompido</button>
+        </div>
+        <div class="terminal" id="watcher-log" aria-live="polite"></div>
+      </div>
+
+      <!-- LAB 3B: BCB PTAX TIPO A / B -->
+      <div class="lab-card">
+        <div>
+          <h3>Simulador · Paridade PTAX (Tipo A × Tipo B)</h3>
+          <p class="sub">Na API oficial do BCB, moedas Tipo A dividem o USD/BRL pela paridade; moedas Tipo B multiplicam. Teste a regra:</p>
+        </div>
+        <div class="bcb-grid">
+          <div class="bcb-field">
+            <label for="bcb-moeda">Moeda</label>
+            <select id="bcb-moeda" class="select-dark">
+              <option value="EUR" data-tipo="B" data-par="1.0850">EUR · Euro (Tipo B)</option>
+              <option value="GBP" data-tipo="B" data-par="1.2740">GBP · Libra (Tipo B)</option>
+              <option value="CAD" data-tipo="A" data-par="1.3680">CAD · Dólar Canadense (Tipo A)</option>
+              <option value="CHF" data-tipo="A" data-par="0.8920">CHF · Franco Suíço (Tipo A)</option>
+              <option value="JPY" data-tipo="A" data-par="154.2000">JPY · Iene (Tipo A)</option>
+            </select>
+          </div>
+          <div class="bcb-field">
+            <label for="bcb-usd">USD / BRL (PTAX)</label>
+            <input type="number" id="bcb-usd" class="select-dark" value="5.4200" step="0.01" min="1">
+          </div>
+          <div class="bcb-field" style="grid-column:1 / -1">
+            <label for="bcb-par">Paridade contra 1 USD (fictícia)</label>
+            <input type="number" id="bcb-par" class="select-dark" value="1.0850" step="0.001" min="0.0001">
+          </div>
+        </div>
+        <div class="bcb-out" aria-live="polite">
+          <div class="formula mono" id="bcb-formula">Tipo B: BRL = USD/BRL × Paridade</div>
+          <b class="mono" id="bcb-result">R$ 5,8807</b>
+          <small id="bcb-note">Arredondado com precisão financeira (4 casas na taxa, 2 casas no valor convertido).</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DECISÕES DE ENGENHARIA & SNIPPETS ==================== -->
+  <section class="plain" id="engenharia">
+    <h2>Decisões de engenharia &amp; trechos sanitizados</h2>
+    <p class="sub">Sem expor código proprietário da empresa: abaixo estão 5 padrões genéricos e reutilizáveis que aplico para garantir que a automação não corrompa arquivos, não vaze na rede e aguente falhas de API.</p>
+
+    <div class="code-shell">
+      <div class="code-tabs" role="tablist" aria-label="Padrões de código sanitizados" id="snippet-tabs">
+        <button type="button" class="code-tab" role="tab" data-snippet="atomic" aria-selected="true">Escrita Atômica</button>
+        <button type="button" class="code-tab" role="tab" data-snippet="security" aria-selected="false">Segurança Flask</button>
+        <button type="button" class="code-tab" role="tab" data-snippet="watcher" aria-selected="false">Watcher de Fila</button>
+        <button type="button" class="code-tab" role="tab" data-snippet="ptax" aria-selected="false">PTAX &amp; Decimal</button>
+        <button type="button" class="code-tab" role="tab" data-snippet="throttle" aria-selected="false">Throttle &amp; Retry</button>
+      </div>
+      <div class="code-body">
+        <div class="code-meta">
+          <div class="meta-card">
+            <span>Problema real em produção</span>
+            <p id="snip-problem"></p>
+          </div>
+          <div class="meta-card">
+            <span>Decisão técnica aplicada</span>
+            <p id="snip-solution"></p>
+          </div>
+        </div>
+        <div class="code-bar">
+          <span id="snip-file">snippets/atomic_write.py</span>
+          <button type="button" class="btn-copy" id="btn-copy">Copiar trecho</button>
+        </div>
+        <pre class="code-pre"><code class="mono" id="snip-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STACK ==================== -->
+  <section class="plain" id="stack">
+    <h2>Stack</h2>
+    <p class="sub">Ferramentas que uso no dia a dia, com o nível real de cada uma — sem inflar.</p>
+    <div class="stack">
+      <div class="stack-row"><b>Python</b><span class="level">automação &amp; backend</span><p>Flask, Waitress, Pandas, OpenPyXL, Keyring, concorrência com <code>ThreadPoolExecutor</code>/<code>RLock</code> e pipelines financeiros.</p></div>
+      <div class="stack-row"><b>APIs REST</b><span class="level">integração</span><p>Consumo e orquestração de ERPs, APIs do Banco Central (PTAX/SGS/Focus) e exploradores multi-blockchain com throttle e retry.</p></div>
+      <div class="stack-row"><b>SQL</b><span class="level">intermediário</span><p>Consultas e relatórios gerenciais direto na base, sem depender de extrações prontas.</p></div>
+      <div class="stack-row"><b>Excel</b><span class="level">avançado</span><p>Macros/VBA, Power Query, Power Pivot e matrizes dinâmicas; DRE, DFC e fluxos gerenciais.</p></div>
+      <div class="stack-row"><b>Power BI</b><span class="level">básico</span><p>Sei montar visões simples. Não é minha especialidade — resolvo a maior parte com Python, Excel/Power Pivot e SQL.</p></div>
+    </div>
+  </section>
+
+  <!-- ==================== PRINCÍPIOS ==================== -->
+  <section class="plain">
+    <h2>Como eu trabalho</h2>
+    <p class="sub">Três princípios que guiam as automações que construo.</p>
+    <div class="principles">
+      <div class="principle"><b>Automatizar a rotina</b><p>O repetitivo e previsível sai da mão da pessoa. Tempo humano é para analisar fechamento, não para copiar e colar.</p></div>
+      <div class="principle"><b>Exceção com dono</b><p>O que não bate com a regra não é forçado nem escondido: vai para fila de revisão ou quarentena, com o motivo explícito.</p></div>
+      <div class="principle"><b>Conferência embutida</b><p>Toda automação nasce comparando fontes — saldo on-chain contra ERP, item contra duplicidade, escrita atômica contra corrupção.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Sobre esta página:</strong> estudo de caso interativo publicado para portfólio. Os fluxos refletem padrões reais de arquitetura em Controladoria e Tesouraria, mas <strong>todos os dados, carteiras, saldos e simulações são 100% fictícios</strong> — sem expor empresas, credenciais ou regras internas.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  /* ---------- UTILITÁRIOS ---------- */
+  function brl(v){
+    return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function usd(v){
+    return 'US$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function pct(v){
+    return v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  }
+
+  /* ---------- CASE 1: ARQUITETURA CLICÁVEL ---------- */
+  var archC1 = {
+    'c1-fontes': {
+      title: '1. Fontes & Validação de Endereços',
+      tag: 'TRON · BTC · ETH + BCB',
+      desc: 'Antes de consultar qualquer saldo, cada carteira é validada por regex específica da rede (Base58 em TRON, Legacy/P2SH/Bech32 em BTC e Hex 0x em ETH). As chaves das APIs ficam no cofre do sistema operacional (keyring), nunca no código.',
+      code: 'PADROES_REDE = {\n  "TRON": r"T[1-9A-HJ-NP-Za-km-z]{33}",\n  "ETH":  r"0x[a-fA-F0-9]{40}",\n  "BTC":  r"(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,60}",\n}'
+    },
+    'c1-consolidacao': {
+      title: '2. Coleta Paralela & Conversão PTAX',
+      tag: 'ThreadPoolExecutor + Decimal',
+      desc: 'As consultas rodam em paralelo com sessão HTTP reutilizada (connection pool) e retry em erros 429/5xx. Os saldos em dólar/cripto são convertidos para BRL com a cotação PTAX oficial usando aritmética Decimal (ROUND_HALF_UP).',
+      code: 'taxa_brl = (usd_brl * paridade).quantize(Decimal("0.0001"), ROUND_HALF_UP)\nsaldo_brl = (saldo_usd * taxa_brl).quantize(Decimal("0.01"), ROUND_HALF_UP)'
+    },
+    'c1-alertas': {
+      title: '3. Conciliação On-chain × ERP',
+      tag: 'Gestão por Exceção',
+      desc: 'Cada carteira consolidada é comparada com o saldo contábil/ERP. Carteiras dentro da tolerância recebem status Conciliada; qualquer divergência gera um alerta rastreável para atuação direcionada antes do fechamento.',
+      code: 'diferenca = saldo_onchain_brl - saldo_erp_brl\nstatus = "Conciliada" if abs(diferenca) <= TOLERANCIA else "Revisar"'
+    },
+    'c1-fechamento': {
+      title: '4. Cache TTL & Exportação Atômica',
+      tag: 'Snapshot 15 min + os.replace',
+      desc: 'O snapshot consolidado fica em cache por 15 minutos com lock thread-safe para respostas rápidas no painel. Ao exportar relatórios ou atualizar cache, a gravação usa arquivo temporário + os.replace() para nunca corromper dados.',
+      code: 'fd, tmp = tempfile.mkstemp(prefix=".tmp_", suffix=".json", dir=pasta)\n# grava + flush + fsync...\nos.replace(tmp, caminho_destino)'
+    }
+  };
+
+  var archDetailEl = document.getElementById('c1-arch-detail');
+  var archBtns = document.querySelectorAll('.node-btn[data-arch]');
+
+  function renderArch(key){
+    var item = archC1[key];
+    if (!item) return;
+    archDetailEl.textContent = '';
+
+    var top = document.createElement('div');
+    top.className = 'arch-detail-top';
+    var b = document.createElement('b');
+    b.textContent = item.title;
+    var tag = document.createElement('span');
+    tag.className = 'arch-tag';
+    tag.textContent = item.tag;
+    top.appendChild(b);
+    top.appendChild(tag);
+
+    var p = document.createElement('p');
+    p.textContent = item.desc;
+
+    var pre = document.createElement('pre');
+    var code = document.createElement('code');
+    code.className = 'mono';
+    code.textContent = item.code;
+    pre.appendChild(code);
+
+    archDetailEl.appendChild(top);
+    archDetailEl.appendChild(p);
+    archDetailEl.appendChild(pre);
+
+    archBtns.forEach(function(btn){
+      btn.setAttribute('aria-pressed', String(btn.dataset.arch === key));
+    });
+  }
+
+  archBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ renderArch(btn.dataset.arch); });
+  });
+  renderArch('c1-fontes');
+
+  /* ---------- CASE 1: PAINEL CRIPTO INTERATIVO ---------- */
+  var WALLETS = [
+    { id:'w1', nome:'Operacional 01', sub:'T...9xA2 · USDT TRC-20', rede:'TRON', ativo:'Stablecoins', usd:82460, erpUsd:82460 },
+    { id:'w2', nome:'Operacional 02', sub:'T...4kM8 · USDT TRC-20', rede:'TRON', ativo:'Stablecoins', usd:68350, erpUsd:68350 },
+    { id:'w3', nome:'Reserva Cold',   sub:'bc1...7q9z · Bitcoin',    rede:'BTC',  ativo:'BTC',         usd:57780, erpUsd:57780 },
+    { id:'w4', nome:'Pagamentos',     sub:'T...2pL1 · USDT TRC-20', rede:'TRON', ativo:'Stablecoins', usd:29840, erpUsd:29814.32 },
+    { id:'w5', nome:'Liquidez ETH',   sub:'0x...8fC4 · Ether',       rede:'ETH',  ativo:'ETH',         usd:22470, erpUsd:22470 }
+  ];
+
+  var ptaxRange = document.getElementById('ptax-range');
+  var ptaxInput = document.getElementById('ptax-input');
+  var netBtns = document.querySelectorAll('#net-filters .chip');
+  var rowsEl = document.getElementById('wallet-rows');
+  var allocEl = document.getElementById('alloc-bars');
+  var kpiTotal = document.getElementById('kpi-total');
+  var kpiTotalSub = document.getElementById('kpi-total-sub');
+  var kpiConc = document.getElementById('kpi-conc');
+  var kpiExc = document.getElementById('kpi-exc');
+  var kpiExcSub = document.getElementById('kpi-exc-sub');
+  var alertDiff = document.getElementById('alert-diff');
+  var drChain = document.getElementById('dr-chain');
+  var drErp = document.getElementById('dr-erp');
+  var drDelta = document.getElementById('dr-delta');
+  var toggleDrawerBtn = document.getElementById('toggle-drawer');
+  var diffDrawer = document.getElementById('diff-drawer');
+
+  var currentNet = 'ALL';
+  var currentPtax = 5.42;
+
+  function toggleDrawer(forceOpen){
+    var open = typeof forceOpen === 'boolean' ? forceOpen : diffDrawer.hidden;
+    diffDrawer.hidden = !open;
+    toggleDrawerBtn.setAttribute('aria-expanded', String(open));
+    toggleDrawerBtn.textContent = open ? 'Ocultar inspeção' : 'Inspecionar divergência';
+  }
+  toggleDrawerBtn.addEventListener('click', function(){ toggleDrawer(); });
+
+  function renderTreasury(){
+    var list = WALLETS.filter(function(w){
+      return currentNet === 'ALL' || w.rede === currentNet;
+    });
+
+    var totalBrl = 0;
+    var concCount = 0;
+    var excCount = 0;
+    var byAsset = {};
+
+    list.forEach(function(w){
+      var valBrl = w.usd * currentPtax;
+      var diffUsd = Math.abs(w.usd - w.erpUsd);
+      totalBrl += valBrl;
+      if (diffUsd < 0.01) concCount += 1; else excCount += 1;
+      byAsset[w.ativo] = (byAsset[w.ativo] || 0) + valBrl;
+    });
+
+    kpiTotal.textContent = brl(totalBrl);
+    kpiTotalSub.textContent = list.length + (list.length === 1 ? ' carteira filtrada' : ' carteiras no filtro');
+    kpiConc.textContent = concCount + ' de ' + list.length;
+    kpiExc.textContent = String(excCount);
+    kpiExcSub.textContent = excCount === 0 ? 'nenhuma exceção neste filtro' : 'clique na linha para inspecionar';
+
+    /* Alerta da carteira Pagamentos */
+    var pag = WALLETS[3];
+    var pagChain = pag.usd * currentPtax;
+    var pagErp = pag.erpUsd * currentPtax;
+    var pagDelta = pagChain - pagErp;
+    alertDiff.textContent = brl(Math.abs(pagDelta));
+    drChain.textContent = brl(pagChain);
+    drErp.textContent = brl(pagErp);
+    drDelta.textContent = '+' + brl(pagDelta) + ' (taxa/lançamento pendente)';
+
+    /* Tabela */
+    rowsEl.textContent = '';
+    var head = document.createElement('div');
+    head.className = 'row head';
+    ['Carteira (fictícia)', 'Rede', 'Saldo em US$', 'Saldo em R$', 'Part.', 'Status'].forEach(function(lbl, idx){
+      var s = document.createElement('span');
+      s.textContent = lbl;
+      if (idx === 2 || idx === 3 || idx === 4) s.style.textAlign = 'right';
+      head.appendChild(s);
+    });
+    rowsEl.appendChild(head);
+
+    list.forEach(function(w){
+      var valBrl = w.usd * currentPtax;
+      var share = totalBrl > 0 ? (valBrl / totalBrl) * 100 : 0;
+      var isWarn = Math.abs(w.usd - w.erpUsd) >= 0.01;
+
+      var row = document.createElement('div');
+      row.className = 'row' + (isWarn ? ' clickable' : '');
+      if (isWarn) {
+        row.title = 'Clique para inspecionar a divergência';
+        row.addEventListener('click', function(){ toggleDrawer(true); });
+      }
+
+      var cName = document.createElement('span');
+      cName.className = 'name';
+      cName.textContent = w.nome;
+      var sm = document.createElement('small');
+      sm.className = 'mono';
+      sm.textContent = w.sub;
+      cName.appendChild(sm);
+
+      var cNet = document.createElement('span');
+      cNet.className = 'net';
+      cNet.textContent = w.rede;
+
+      var cUsd = document.createElement('span');
+      cUsd.className = 'usd mono';
+      cUsd.textContent = usd(w.usd);
+
+      var cVal = document.createElement('span');
+      cVal.className = 'val mono';
+      cVal.textContent = brl(valBrl);
+
+      var cShare = document.createElement('span');
+      cShare.className = 'share mono';
+      cShare.textContent = pct(share);
+
+      var cStatus = document.createElement('span');
+      cStatus.className = 'pill ' + (isWarn ? 'warn' : 'ok');
+      cStatus.textContent = isWarn ? 'Revisar' : 'Conciliada';
+
+      row.appendChild(cName);
+      row.appendChild(cNet);
+      row.appendChild(cUsd);
+      row.appendChild(cVal);
+      row.appendChild(cShare);
+      row.appendChild(cStatus);
+      rowsEl.appendChild(row);
+    });
+
+    /* Barras de composição */
+    allocEl.textContent = '';
+    var assetsOrder = ['Stablecoins', 'BTC', 'ETH'];
+    assetsOrder.forEach(function(asset){
+      if (!byAsset[asset]) return;
+      var v = byAsset[asset];
+      var p = totalBrl > 0 ? (v / totalBrl) * 100 : 0;
+
+      var r = document.createElement('div');
+      r.className = 'alloc-row';
+
+      var lbl = document.createElement('span');
+      lbl.textContent = asset;
+
+      var tr = document.createElement('div');
+      tr.className = 'track';
+      var fl = document.createElement('div');
+      fl.className = 'fill' + (asset === 'BTC' ? ' alt' : asset === 'ETH' ? ' blue' : '');
+      fl.style.width = Math.max(2, p).toFixed(1) + '%';
+      tr.appendChild(fl);
+
+      var amt = document.createElement('span');
+      amt.className = 'amt mono';
+      amt.textContent = pct(p) + ' · ' + brl(v);
+
+      r.appendChild(lbl);
+      r.appendChild(tr);
+      r.appendChild(amt);
+      allocEl.appendChild(r);
+    });
+  }
+
+  ptaxRange.addEventListener('input', function(){
+    currentPtax = Number(ptaxRange.value) || 5.42;
+    ptaxInput.value = currentPtax.toFixed(2);
+    renderTreasury();
+  });
+  ptaxInput.addEventListener('input', function(){
+    var v = Number(ptaxInput.value);
+    if (v >= 1 && v <= 20) {
+      currentPtax = v;
+      if (v >= 4.5 && v <= 6.5) ptaxRange.value = v.toFixed(2);
+      renderTreasury();
+    }
+  });
+  netBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentNet = btn.dataset.net;
+      netBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+      renderTreasury();
+    });
+  });
+  renderTreasury();
+
+  /* ---------- CASE 2: SIMULADOR OFX ---------- */
+  var range = document.getElementById('itens-range');
+  var num = document.getElementById('itens-num');
+  var label = document.getElementById('itens-label');
+  var tManual = document.getElementById('tempo-manual');
+  var dManual = document.getElementById('detalhe-manual');
+  var tAuto = document.getElementById('tempo-auto');
+  var dAuto = document.getElementById('detalhe-auto');
+  var diasEco = document.getElementById('dias-economizados');
+  var bManual = document.getElementById('barra-manual');
+  var bAuto = document.getElementById('barra-auto');
+  var eco = document.getElementById('economia');
+  var presets = document.querySelectorAll('.presets button');
+
+  function fmt(n){ return n.toLocaleString('pt-BR'); }
+  function fmtTempo(min){
+    if (min < 1) {
+      var seg = Math.max(1, Math.round(min * 60));
+      return seg + (seg === 1 ? ' segundo' : ' segundos');
+    }
+    if (min < 60) {
+      var m = Math.round(min * 10) / 10;
+      return fmt(m) + (m === 1 ? ' minuto' : ' minutos');
+    }
+    var h = Math.floor(min / 60);
+    var resto = Math.round(min - h * 60);
+    if (resto === 60) { h += 1; resto = 0; }
+    if (resto === 0) return fmt(h) + ' h';
+    return fmt(h) + ' h ' + resto + ' min';
+  }
+
+  function atualizarOfx(itens){
+    itens = Math.max(1, Math.min(100000, Math.round(itens) || 1));
+    var manualMin = itens * 3;
+    var autoMin = itens / 100;
+    var economizadoMin = manualMin - autoMin;
+    var dias = economizadoMin / 480;
+
+    label.textContent = fmt(itens);
+    tManual.textContent = fmtTempo(manualMin);
+    dManual.textContent = fmt(manualMin) + ' min de trabalho item a item';
+    tAuto.textContent = fmtTempo(autoMin);
+    dAuto.textContent = 'lote inteiro processado';
+    diasEco.textContent = dias.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + (dias >= 1.95 ? ' dias' : ' dia');
+
+    bManual.style.width = '100%';
+    bAuto.style.width = Math.max(0.8, (autoMin / manualMin) * 100) + '%';
+
+    eco.textContent = '';
+    eco.appendChild(document.createTextNode('Para '));
+    var b1 = document.createElement('b'); b1.textContent = fmt(itens) + ' itens'; eco.appendChild(b1);
+    eco.appendChild(document.createTextNode(', são cerca de '));
+    var b2 = document.createElement('b'); b2.textContent = fmtTempo(economizadoMin) + ' economizadas'; eco.appendChild(b2);
+    eco.appendChild(document.createTextNode(' — ritmo cerca de '));
+    var b3 = document.createElement('b'); b3.textContent = '300× mais rápido'; eco.appendChild(b3);
+    eco.appendChild(document.createTextNode(' que o manual.'));
+
+    presets.forEach(function(b){
+      b.setAttribute('aria-pressed', String(Number(b.dataset.itens) === itens));
+    });
+  }
+
+  range.addEventListener('input', function(){ num.value = range.value; atualizarOfx(Number(range.value)); });
+  num.addEventListener('input', function(){
+    var v = Number(num.value);
+    if (v >= 10 && v <= 2000) range.value = v;
+    atualizarOfx(v);
+  });
+  presets.forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = Number(b.dataset.itens);
+      range.value = v; num.value = v;
+      atualizarOfx(v);
+    });
+  });
+  atualizarOfx(300);
+
+  /* ---------- CASE 3A: SIMULADOR WATCHER DE FILA ---------- */
+  var logEl = document.getElementById('watcher-log');
+  var watcherTimers = [];
+
+  var SCENARIOS = {
+    valid: [
+      { cls:'log-dim',  txt:'[08:14:02] Detectado: lote_contas_pagar_demo.json' },
+      { cls:'',         txt:'[08:14:02] Checando estabilidade (t0=42.8KB -> t0+400ms=42.8KB)... OK' },
+      { cls:'',         txt:'[08:14:03] Reserva atômica: os.replace() -> .processing' },
+      { cls:'',         txt:'[08:14:03] Decodificado em UTF-8-SIG · 148 itens no lote' },
+      { cls:'',         txt:'[08:14:03] Validação de schema & checagem de duplicidade: 0 erros' },
+      { cls:'log-ok',   txt:'[08:14:04] Enfileirado com UUID #9f4c-demo · arquivo .processing removido.' }
+    ],
+    sync: [
+      { cls:'log-dim',  txt:'[08:15:10] Detectado: extrato_drive_sync.json' },
+      { cls:'log-warn', txt:'[08:15:10] Checando estabilidade (t0=18.2KB -> t0+400ms=31.9KB)... EM ESCRITA!' },
+      { cls:'log-warn', txt:'[08:15:11] Arquivo ainda sincronizando no Drive. Leitura adiada com segurança.' },
+      { cls:'log-dim',  txt:'[08:15:15] Novo ciclo: tamanho estabilizou em 64.0KB (mtime constante).' },
+      { cls:'',         txt:'[08:15:15] Reserva atômica -> .processing · schema validado.' },
+      { cls:'log-ok',   txt:'[08:15:16] Lote íntegro enfileirado sem truncamento!' }
+    ],
+    corrupt: [
+      { cls:'log-dim',  txt:'[08:16:40] Detectado: lote_malformado_demo.json' },
+      { cls:'',         txt:'[08:16:40] Arquivo estável (12.4KB) -> reservado como .processing' },
+      { cls:'log-warn', txt:'[08:16:41] Falha em UTF-8-SIG -> tentando fallback Latin-1...' },
+      { cls:'log-err',  txt:'[08:16:41] ERRO: JSON inválido na linha 19 (vírgula sobrando).' },
+      { cls:'log-err',  txt:'[08:16:41] Movido para quarentena: lote_malformado_demo_20261228.json.error' },
+      { cls:'log-ok',   txt:'[08:16:41] Fila principal preservada · watcher segue monitorando.' }
+    ]
+  };
+
+  function runScenario(key){
+    watcherTimers.forEach(clearTimeout);
+    watcherTimers = [];
+    logEl.textContent = '';
+    var steps = SCENARIOS[key] || SCENARIOS.valid;
+    steps.forEach(function(step, idx){
+      var t = setTimeout(function(){
+        var div = document.createElement('div');
+        div.className = 'log-line ' + step.cls;
+        div.textContent = step.txt;
+        logEl.appendChild(div);
+        logEl.scrollTop = logEl.scrollHeight;
+      }, idx * 240);
+      watcherTimers.push(t);
+    });
+  }
+
+  document.querySelectorAll('.btn-sim[data-scenario]').forEach(function(btn){
+    btn.addEventListener('click', function(){ runScenario(btn.dataset.scenario); });
+  });
+  runScenario('valid');
+
+  /* ---------- CASE 3B: SIMULADOR BCB PTAX TIPO A / B ---------- */
+  var bcbMoeda = document.getElementById('bcb-moeda');
+  var bcbUsd = document.getElementById('bcb-usd');
+  var bcbPar = document.getElementById('bcb-par');
+  var bcbFormula = document.getElementById('bcb-formula');
+  var bcbResult = document.getElementById('bcb-result');
+
+  function calcBcb(){
+    var opt = bcbMoeda.options[bcbMoeda.selectedIndex];
+    var code = opt.value;
+    var tipo = opt.dataset.tipo;
+    var u = Number(bcbUsd.value) || 0;
+    var p = Number(bcbPar.value) || 0;
+    if (u <= 0 || p <= 0) {
+      bcbResult.textContent = 'Informe valores > 0';
+      return;
+    }
+    var taxa = tipo === 'B' ? (u * p) : (u / p);
+    bcbFormula.textContent = tipo === 'B'
+      ? 'Tipo B (' + code + '): BRL = USD/BRL × Paridade'
+      : 'Tipo A (' + code + '): BRL = USD/BRL ÷ Paridade';
+    bcbResult.textContent = '1 ' + code + ' = R$ ' + taxa.toLocaleString('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  }
+
+  bcbMoeda.addEventListener('change', function(){
+    var opt = bcbMoeda.options[bcbMoeda.selectedIndex];
+    bcbPar.value = opt.dataset.par;
+    calcBcb();
+  });
+  bcbUsd.addEventListener('input', calcBcb);
+  bcbPar.addEventListener('input', calcBcb);
+  calcBcb();
+
+  /* ---------- DECISÕES DE ENGENHARIA (CODE VIEWER) ---------- */
+  var SNIPPETS = {
+    atomic: {
+      file: 'snippets/atomic_write.py',
+      problem: 'Gravar direto com open(path, "w") corrompe filas JSON ou planilhas se o processo cair ou alguém abrir o arquivo no meio da escrita.',
+      solution: 'Grava primeiro em arquivo temporário no mesmo diretório, força flush/fsync e faz os.replace() — operação atômica no sistema de arquivos.',
+      code:
+'def salvar_json_atomico(caminho: str, payload: Any) -> None:\n' +
+'    pasta = os.path.dirname(os.path.abspath(caminho))\n' +
+'    os.makedirs(pasta, exist_ok=True)\n' +
+'    fd, tmp_path = tempfile.mkstemp(prefix=".tmp_", suffix=".json", dir=pasta)\n' +
+'    try:\n' +
+'        with os.fdopen(fd, "w", encoding="utf-8") as f:\n' +
+'            json.dump(payload, f, ensure_ascii=False, indent=2)\n' +
+'            f.flush()\n' +
+'            os.fsync(f.fileno())\n' +
+'        os.replace(tmp_path, caminho)\n' +
+'    except Exception:\n' +
+'        if os.path.exists(tmp_path):\n' +
+'            os.remove(tmp_path)\n' +
+'        raise'
+    },
+    security: {
+      file: 'snippets/api_security_guard.py',
+      problem: 'Um painel local rodando na rede da empresa pode sofrer acesso indevido na LAN/VPN, CSRF via navegador ou DNS Rebinding em localhost.',
+      solution: 'Middleware before_request que exige X-API-Key com hmac.compare_digest (tempo constante) para acesso remoto, valida Host e bloqueia CSRF.',
+      code:
+'def autenticar_chave_api(api_key: str | None, chaves: dict[str, str]) -> str | None:\n' +
+'    if not api_key:\n' +
+'        return None\n' +
+'    chave_bytes = api_key.encode("utf-8")\n' +
+'    usuario = None\n' +
+'    for valida, nome in chaves.items():\n' +
+'        if hmac.compare_digest(chave_bytes, valida.encode("utf-8")):\n' +
+'            usuario = nome\n' +
+'    return usuario'
+    },
+    watcher: {
+      file: 'snippets/file_watcher_queue.py',
+      problem: 'Pastas sincronizadas em nuvem (Drive) fazem o script ler arquivos pela metade ou processar o mesmo JSON duas vezes.',
+      solution: 'Confirma estabilidade (tamanho + mtime), reserva atomicamente (.processing), tenta fallback de encoding e envia inválidos para .json.error.',
+      code:
+'def arquivo_estavel(filepath: str, intervalo_seg: float = 0.4) -> bool:\n' +
+'    st1 = os.stat(filepath)\n' +
+'    if st1.st_size == 0:\n' +
+'        return False\n' +
+'    time.sleep(intervalo_seg)\n' +
+'    st2 = os.stat(filepath)\n' +
+'    return st1.st_size == st2.st_size and st1.st_mtime_ns == st2.st_mtime_ns'
+    },
+    ptax: {
+      file: 'snippets/bcb_ptax_parity.py',
+      problem: 'Usar float em rateios/DFC gera resíduos de centavos e aplicar a fórmula invertida nas moedas Tipo A/B do BCB distorce a conversão.',
+      solution: 'Mapeamento explícito da classificação oficial BCB (Tipo A divide, Tipo B multiplica) com Decimal e arredondamento ROUND_HALF_UP.',
+      code:
+'def calcular_taxa_brl(moeda: str, usd_brl: Decimal, paridade: Decimal) -> Decimal:\n' +
+'    tipo = TIPO_MOEDA_BCB[moeda.upper()]\n' +
+'    if moeda.upper() == "USD":\n' +
+'        taxa = usd_brl\n' +
+'    elif tipo == "B":\n' +
+'        taxa = usd_brl * paridade\n' +
+'    else:\n' +
+'        taxa = usd_brl / paridade\n' +
+'    return taxa.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)'
+    },
+    throttle: {
+      file: 'snippets/api_throttle_retry.py',
+      problem: 'Chamadas paralelas ao ERP sem espaçamento disparam erro HTTP 429 e instabilidades externas derrubam o lote inteiro.',
+      solution: 'Throttle thread-safe por credencial com time.monotonic() + HTTPAdapter com pool de conexões e retry progressivo em 429/5xx.',
+      code:
+'def aguardar_intervalo(chave: str, intervalo_seg: float) -> None:\n' +
+'    with _THROTTLE_LOCK:\n' +
+'        agora = time.monotonic()\n' +
+'        liberado_em = _ULTIMA_CHAMADA.get(chave, 0.0) + intervalo_seg\n' +
+'        espera = max(0.0, liberado_em - agora)\n' +
+'        _ULTIMA_CHAMADA[chave] = agora + espera\n' +
+'    if espera > 0:\n' +
+'        time.sleep(espera)'
+    }
+  };
+
+  var snipProblem = document.getElementById('snip-problem');
+  var snipSolution = document.getElementById('snip-solution');
+  var snipFile = document.getElementById('snip-file');
+  var snipCode = document.getElementById('snip-code');
+  var btnCopy = document.getElementById('btn-copy');
+  var snipTabs = document.querySelectorAll('#snippet-tabs .code-tab');
+  var activeSnippetKey = 'atomic';
+
+  function renderSnippet(key){
+    var s = SNIPPETS[key];
+    if (!s) return;
+    activeSnippetKey = key;
+    snipProblem.textContent = s.problem;
+    snipSolution.textContent = s.solution;
+    snipFile.textContent = s.file;
+    snipCode.textContent = s.code;
+    btnCopy.textContent = 'Copiar trecho';
+    snipTabs.forEach(function(t){
+      t.setAttribute('aria-selected', String(t.dataset.snippet === key));
+    });
+  }
+
+  snipTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ renderSnippet(tab.dataset.snippet); });
+  });
+
+  btnCopy.addEventListener('click', function(){
+    var txt = SNIPPETS[activeSnippetKey].code;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){
+        btnCopy.textContent = 'Copiado!';
+        setTimeout(function(){ btnCopy.textContent = 'Copiar trecho'; }, 1600);
+      });
+    }
+  });
+  renderSnippet('atomic');
+})();
+</script>
+</body>
+</html>
